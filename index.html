@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bhoomika | Shop my looks</title>
+  <meta name="description" content="Shop my favorite apparel picks. Choose where you're shopping from.">
+  <meta property="og:title" content="Bhoomika | Shop my looks">
+  <meta property="og:description" content="Shop my favorite apparel picks. Choose where you're shopping from.">
+  <meta name="theme-color" content="#f3ece4">
+  <style>
+    :root {
+      --bg: #f3ece4;
+      --bg-2: #e9ddd0;
+      --card: #fffdfa;
+      --text: #1d1916;
+      --muted: #7a6d63;
+      --accent: #1d1916;
+      --accent-text: #fffdfa;
+      --gold: #a9805a;
+      --border: #e3d6c8;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #14110f;
+        --bg-2: #1d1814;
+        --card: #1e1a17;
+        --text: #f5eee6;
+        --muted: #b3a597;
+        --accent: #f5eee6;
+        --accent-text: #1a1613;
+        --gold: #d2a77e;
+        --border: #342d27;
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; overflow-x: hidden; }
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 28px 16px;
+      overflow-x: hidden;
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(160deg, var(--bg) 0%, var(--bg-2) 100%);
+    }
+
+    /* Stage holds the card and the polaroids around it. */
+    .stage {
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+      margin: 150px 0;
+    }
+    main {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 40px 26px 32px;
+      text-align: center;
+      box-shadow: 0 18px 50px rgba(60, 40, 20, 0.12);
+    }
+
+    /* Polaroid frames (decorative). */
+    .polaroid {
+      position: absolute;
+      z-index: 1;
+      width: 120px;
+      margin: 0;
+      padding: 7px 7px 6px;
+      background: #fffefb;
+      border-radius: 3px;
+      box-shadow: 0 8px 22px rgba(40, 25, 10, 0.22), 0 1px 3px rgba(40, 25, 10, 0.2);
+      transform: rotate(var(--tilt, 0deg));
+    }
+    .polaroid .photo {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1;
+      object-fit: cover;
+      border-radius: 1px;
+      background: var(--tone, #f4d9d2);
+    }
+    .polaroid figcaption {
+      margin-top: 5px;
+      text-align: center;
+      font-family: "Bradley Hand", "Segoe Script", "Comic Sans MS", cursive;
+      font-size: 0.82rem;
+      color: #3a302a;
+      line-height: 1.3;
+    }
+
+    .p1 { top: -138px; left: -6px;  --tilt: -8deg; --tone: #f7d9d2; --ink: #c0584a; }
+    .p2 { top: -146px; right: -6px; --tilt: 7deg;  --tone: #d9e8f3; --ink: #3f77a6; }
+    .p3 { bottom: -138px; left: -4px; --tilt: 6deg;  --tone: #e5efd6; --ink: #5e8a3c; }
+    .p4 { bottom: -138px; right: -4px; --tilt: -7deg; --tone: #f6e6c3; --ink: #b4812a; }
+    .p5 { display: none; }
+
+    /* Wider screens: two more frames beside the card. */
+    @media (min-width: 760px) {
+      .stage { margin: 120px 0; }
+      .polaroid { width: 140px; }
+      .p1 { left: -150px; top: -70px; }
+      .p2 { right: -150px; top: -50px; }
+      .p3 { left: -140px; bottom: -70px; }
+      .p4 { right: -140px; bottom: -60px; }
+      .p5 { display: block; left: -200px; top: 38%; --tilt: 5deg;  --tone: #e7dcf3; --ink: #7d59a8; }
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      font-size: 0.72rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 400;
+      font-size: 2.4rem;
+      letter-spacing: 0.01em;
+      line-height: 1.1;
+    }
+    .handle { margin: 8px 0 0; color: var(--muted); font-size: 0.92rem; }
+    .rule { width: 44px; height: 1px; background: var(--gold); margin: 24px auto; border: 0; }
+    .tagline { margin: 0 0 22px; color: var(--muted); font-size: 1rem; line-height: 1.5; }
+    .buttons { display: grid; gap: 12px; }
+    a.button {
+      display: block;
+      padding: 17px 20px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--accent-text);
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+    a.button small {
+      display: block;
+      margin-top: 2px;
+      font-size: 0.74rem;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.75;
+    }
+    a.button:hover { opacity: 0.9; transform: translateY(-1px); }
+    a.button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+    .foot { margin: 24px 0 0; font-size: 0.74rem; color: var(--muted); }
+    @media (prefers-reduced-motion: reduce) { a.button { transition: none; } }
+
+    /* Short or narrow phones (and Instagram's in-app browser, which has its own toolbars):
+       smaller polaroids and tighter spacing so both buttons stay on screen. */
+    @media (max-width: 759px) and (max-height: 760px), (max-width: 359px) {
+      body { padding-top: 16px; padding-bottom: 16px; }
+      .stage { margin: 112px 0; }
+      .polaroid { width: 92px; padding: 5px 5px 4px; }
+      .polaroid figcaption { font-size: 0.7rem; margin-top: 3px; }
+      .p1 { top: -112px; }
+      .p2 { top: -118px; }
+      .p3 { bottom: -112px; }
+      .p4 { bottom: -112px; }
+      main { padding: 26px 20px 22px; border-radius: 20px; }
+      .eyebrow { margin-bottom: 8px; }
+      h1 { font-size: 2rem; }
+      .handle { margin-top: 4px; }
+      .rule { margin: 16px auto; }
+      .tagline { margin-bottom: 16px; font-size: 0.95rem; }
+      a.button { padding: 15px 18px; }
+      .foot { margin-top: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+
+    <!--
+      POLAROIDS (decorative). Photos are look1.jpg ... look5.jpg in the same GitHub folder as this file.
+      To swap a photo: upload a new square-ish JPG with the same name, or change the src below.
+      The text under each photo is the caption inside <figcaption>.
+    -->
+
+    <figure class="polaroid p1" aria-hidden="true">
+      <img class="photo" src="look1.jpg" alt="" width="480" height="480" decoding="async">
+      <figcaption>cozy knits</figcaption>
+    </figure>
+
+    <figure class="polaroid p2" aria-hidden="true">
+      <img class="photo" src="look2.jpg" alt="" width="480" height="480" decoding="async">
+      <figcaption>coat weather</figcaption>
+    </figure>
+
+    <figure class="polaroid p3" aria-hidden="true">
+      <img class="photo" src="look3.jpg" alt="" width="480" height="480" decoding="async">
+      <figcaption>city days</figcaption>
+    </figure>
+
+    <figure class="polaroid p4" aria-hidden="true">
+      <img class="photo" src="look4.jpg" alt="" width="480" height="480" decoding="async">
+      <figcaption>sunny vibes</figcaption>
+    </figure>
+
+    <figure class="polaroid p5" aria-hidden="true">
+      <img class="photo" src="look5.jpg" alt="" width="480" height="480" decoding="async">
+      <figcaption>fit check</figcaption>
+    </figure>
+
+    <main>
+      <p class="eyebrow">Shop my looks</p>
+      <h1>Bhoomika</h1>
+      <p class="handle">@ohmygodbhoomi</p>
+      <hr class="rule">
+      <p class="tagline">Pick where you&rsquo;re shopping from to see my favorite apparel picks.</p>
+      <div class="buttons">
+        <!-- EDIT: change the label (between the tags) and the link (href) for each button. Keep &amp; in links. -->
+        <a class="button" href="https://shopmy.us/shop/bhoomikayadav000?Section_id=5184088&amp;tab=collections" rel="noopener noreferrer">
+          Shopping in US
+        </a>
+        <a class="button" href="https://www.wishlink.com/ohmygodbhoomi" rel="noopener noreferrer">
+          Shopping in India
+        </a>
+      </div>
+      <p class="foot">Some links may earn a commission.</p>
+    </main>
+  </div>
+</body>
+</html>
